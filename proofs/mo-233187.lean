@@ -75,24 +75,6 @@ def disjointUnion (G H : BiGraph) : BiGraph where
     · exact e.elim
     · exact H.edge_parts e
 
-lemma has_coproduct (G H : BiGraph) : HasCoproduct G H := by
-  refine ⟨disjointUnion G H, Sum.inl, Sum.inr, ?_, ?_, ?_⟩
-  · intro U hU p t ht e
-    exact hU ht e
-  · intro U hU p t ht e
-    exact hU ht e
-  · intro Z f g hf hg
-    refine ⟨Sum.elim f g, ⟨?_, fun _ => rfl, fun _ => rfl⟩, ?_⟩
-    · intro U hU p t ht e
-      cases p <;> cases t
-      · exact hf U hU ht e
-      · exact e.elim
-      · exact e.elim
-      · exact hg U hU ht e
-    · rintro h ⟨_, hl, hr⟩
-      funext v
-      exact Sum.rec hl hr v
-
 end BigraphAux
 
 theorem OMA.disproof : ¬ (type_of% @OMA.S_mo_233187.main) := by
